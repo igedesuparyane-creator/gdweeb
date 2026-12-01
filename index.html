@@ -946,7 +946,7 @@
             <div class="flex items-center gap-2 font-mono text-xs text-dusty">
                 <span>Direktori:</span>
                 <span class="px-3 py-1 rounded-full bg-maroon-card border border-maroon-crimson/35 text-champagne">artikel/*.html</span>
-                <span id="article-total-badge" class="px-3 py-1 rounded-full bg-maroon-primary/60 text-alabaster border border-alabaster/15">0 Artikel</span>
+                <span id="article-total-badge" class="px-3 py-1 rounded-full bg-maroon-primary/60 text-alabaster border border-alabaster/15">2 Artikel</span>
             </div>
         </div>
 
@@ -985,7 +985,7 @@
             </div>
         </div>
 
-        <!-- Artikel Pilihan / Hasil Tampilan Artikel -->
+        <!-- Daftar Artikel -->
         <div id="featured-article-container" class="space-y-6">
             <!-- Diisi otomatis lewat JS -->
         </div>
@@ -1062,7 +1062,7 @@
         const DAFTAR_ARTIKEL = [
             {
                 file: 'artikel/berita1.html',
-                judul: 'Pesona Lengkap Kalianda: Menjelajahi Keindahan Pantai, Gunung Rajabasa, hingga Way Belerang ',
+                judul: 'Pesona Lengkap Kalianda: Menjelajahi Keindahan Pantai, Gunung Rajabasa, hingga Way Belerang',
                 ringkasan: 'Kalianda menawarkan lebih dari sekadar garis pantai yang indah. Simak panduan lengkap menjelajahi kekayaan alam ibu kota Lampung Selatan ini, mulai dari relaksasi di pemandian air panas alami hingga petualangan alam di kaki Gunung Rajabasa.',
                 kategori: 'Panduan Perjalanan / Wisata Alam',
                 tanggal: '1 Desember 2026',
@@ -1071,29 +1071,11 @@
             },
             {
                 file: 'artikel/berita2.html',
-                judul: 'Memahami Algoritma Breadth-First Search (BFS) Secara Visual',
-                ringkasan: 'Pembahasan langkah demi langkah cara kerja penelusuran graf menggunakan struktur data Queue beserta penerapannya dalam pencarian jalur terpendek.',
-                kategori: 'Algoritma',
-                tanggal: '15 November 2026',
-                waktuBaca: '6 mnt baca',
-                unggulan: false
-            },
-            {
-                file: 'artikel/berita3.html',
-                judul: 'Membangun Antarmuka Web Minimalis Tanpa Framework Berat',
-                ringkasan: 'Eksplorasi penggunaan HTML semantik, variabel CSS modern, dan Vanilla JavaScript untuk menciptakan website portofolio yang ringan dan responsif.',
-                kategori: 'Web Development',
-                tanggal: '03 November 2026',
+                judul: 'Itinerary Liburan 2 Hari 1 Malam di Kalianda: Rute Praktis, Spot Foto, dan Kuliner Laut',
+                ringkasan: 'Rencanakan liburan singkat yang efisien dan berkesan di Kalianda. Artikel ini merangkum rute perjalanan terbaik dari Bandar Lampung, rekomendasi resor tepi pantai, serta sajian hidangan laut segar yang wajib dicoba.',
+                kategori: 'Tips & Itinerary / Liburan Keluarga',
+                tanggal: '1 Desember 2026',
                 waktuBaca: '5 mnt baca',
-                unggulan: false
-            },
-            {
-                file: 'artikel/berita4.html',
-                judul: 'Catatan Metode Numerik: Iterasi Titik Tetap dengan Python',
-                ringkasan: 'Implementasi dan analisis konvergensi metode iterasi titik tetap (Fixed-Point Iteration) untuk menyelesaikan persamaan non-linear secara komputasional.',
-                kategori: 'Informatika',
-                tanggal: '21 Oktober 2026',
-                waktuBaca: '7 mnt baca',
                 unggulan: false
             }
         ];
@@ -1430,14 +1412,10 @@
                 return;
             }
 
-            if (artikelKategoriAktif === 'Semua' && !artikelKataKunci.trim()) {
-                const artikelUtama = DAFTAR_ARTIKEL.find(a => a.unggulan) || DAFTAR_ARTIKEL[0];
-                featuredContainer.innerHTML = buatKartuArtikel(artikelUtama, true);
-            } else {
-                featuredContainer.innerHTML = hasilFilter
-                    .map(item => buatKartuArtikel(item, Boolean(item.unggulan)))
-                    .join('');
-            }
+            const daftarUrut = [...hasilFilter].sort((a, b) => Number(Boolean(b.unggulan)) - Number(Boolean(a.unggulan)));
+            featuredContainer.innerHTML = daftarUrut
+                .map(item => buatKartuArtikel(item, Boolean(item.unggulan)))
+                .join('');
         }
 
         window.resetFilterArtikel = function() {
