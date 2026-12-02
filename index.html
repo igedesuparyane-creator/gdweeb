@@ -4,6 +4,43 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>I Gede Suparyane — Portofolio Karya & Eksplorasi Web</title>
+
+    <!-- Preload Font Totem agar prioritas tertinggi -->
+    <link rel="preload" href="totem.ttf" as="font" type="font/truetype" crossorigin>
+
+    <!-- Injeksi Instan Font dari Cache Lokal Sebelum Render Pertama (Mencegah Font Polos Sekilas) -->
+    <script>
+        (function injectCachedTotemSync() {
+            const ACTIVE_LS_KEY = 'gs_totem_font_cache_v1';
+            try {
+                // Bersihkan key cache lama di localStorage agar tidak menumpuk
+                for (let i = localStorage.length - 1; i >= 0; i--) {
+                    const k = localStorage.key(i);
+                    if (k && k.startsWith('gs_totem_font_cache_') && k !== ACTIVE_LS_KEY) {
+                        localStorage.removeItem(k);
+                    }
+                }
+                const cachedDataUri = localStorage.getItem(ACTIVE_LS_KEY);
+                if (cachedDataUri && cachedDataUri.startsWith('data:font')) {
+                    const styleEl = document.createElement('style');
+                    styleEl.id = 'totem-cached-style';
+                    styleEl.textContent = `
+                        @font-face {
+                            font-family: 'Totem';
+                            src: url('${cachedDataUri}') format('truetype');
+                            font-weight: 100 900;
+                            font-style: normal;
+                            font-display: block;
+                        }
+                    `;
+                    document.head.appendChild(styleEl);
+                }
+            } catch (_) {
+                // Abaikan jika akses storage dibatasi
+            }
+        })();
+    </script>
+
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -44,11 +81,11 @@
             src: url('totem.ttf') format('truetype');
             font-weight: 100 900;
             font-style: normal;
-            font-display: swap;
+            font-display: block;
         }
 
         .font-totem {
-            font-family: 'Totem', 'Syne', sans-serif;
+            font-family: 'Totem', 'Syne', sans-serif !important;
         }
 
         :root {
@@ -128,7 +165,7 @@
         }
 
         /* =========================================
-           1. GALAXY WARP INTRO ANIMATION ("GS" - FONT TOTEM)
+           1. GALAXY WARP INTRO ANIMATION ("GS" - FONT TOTEM PERMANEN)
            ========================================= */
         #intro-screen {
             position: fixed;
@@ -222,11 +259,12 @@
         }
 
         .gs-monogram {
-            font-family: 'Totem', 'Syne', sans-serif;
+            font-family: 'Totem', sans-serif !important;
             font-weight: 800;
             font-size: clamp(5rem, 16vw, 12rem);
             letter-spacing: -0.04em;
             line-height: 1.1;
+            opacity: 0;
             background: linear-gradient(180deg, #FFF5F6 15%, #F6E8EA 55%, #DFBE8C 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -247,93 +285,37 @@
         }
 
         @keyframes nebulaPulse {
-            0% {
-                transform: scale(0.3);
-                opacity: 0;
-            }
-            40% {
-                transform: scale(1.05);
-                opacity: 1;
-            }
-            75% {
-                transform: scale(1.15);
-                opacity: 0.9;
-            }
-            100% {
-                transform: scale(2.8);
-                opacity: 0;
-            }
+            0% { transform: scale(0.3); opacity: 0; }
+            40% { transform: scale(1.05); opacity: 1; }
+            75% { transform: scale(1.15); opacity: 0.9; }
+            100% { transform: scale(2.8); opacity: 0; }
         }
 
         @keyframes orbitSpinExpand1 {
-            0% {
-                transform: scale(0.2) rotate(-90deg);
-                opacity: 0;
-            }
-            35% {
-                transform: scale(1) rotate(15deg);
-                opacity: 0.95;
-            }
-            72% {
-                transform: scale(1.06) rotate(48deg);
-                opacity: 0.85;
-            }
-            100% {
-                transform: scale(2.9) rotate(120deg);
-                opacity: 0;
-            }
+            0% { transform: scale(0.2) rotate(-90deg); opacity: 0; }
+            35% { transform: scale(1) rotate(15deg); opacity: 0.95; }
+            72% { transform: scale(1.06) rotate(48deg); opacity: 0.85; }
+            100% { transform: scale(2.9) rotate(120deg); opacity: 0; }
         }
 
         @keyframes orbitSpinExpand2 {
-            0% {
-                transform: scale(0.35) rotate(60deg);
-                opacity: 0;
-            }
-            40% {
-                transform: scale(1) rotate(-12deg);
-                opacity: 0.65;
-            }
-            72% {
-                transform: scale(1.04) rotate(-38deg);
-                opacity: 0.55;
-            }
-            100% {
-                transform: scale(2.5) rotate(-95deg);
-                opacity: 0;
-            }
+            0% { transform: scale(0.35) rotate(60deg); opacity: 0; }
+            40% { transform: scale(1) rotate(-12deg); opacity: 0.65; }
+            72% { transform: scale(1.04) rotate(-38deg); opacity: 0.55; }
+            100% { transform: scale(2.5) rotate(-95deg); opacity: 0; }
         }
 
         @keyframes orbitSpinExpand3 {
-            0% {
-                transform: scale(0.15) rotate(0deg);
-                opacity: 0;
-            }
-            38% {
-                transform: scale(1) rotate(140deg);
-                opacity: 0.9;
-            }
-            72% {
-                transform: scale(1.08) rotate(220deg);
-                opacity: 0.8;
-            }
-            100% {
-                transform: scale(3.2) rotate(320deg);
-                opacity: 0;
-            }
+            0% { transform: scale(0.15) rotate(0deg); opacity: 0; }
+            38% { transform: scale(1) rotate(140deg); opacity: 0.9; }
+            72% { transform: scale(1.08) rotate(220deg); opacity: 0.8; }
+            100% { transform: scale(3.2) rotate(320deg); opacity: 0; }
         }
 
         @keyframes shockwaveBurst {
-            0%, 66% {
-                transform: scale(0.5);
-                opacity: 0;
-            }
-            74% {
-                opacity: 0.9;
-            }
-            100% {
-                transform: scale(14);
-                opacity: 0;
-            }
+            0%, 66% { transform: scale(0.5); opacity: 0; }
+            74% { opacity: 0.9; }
+            100% { transform: scale(14); opacity: 0; }
         }
 
         @keyframes gsGalaxySequence {
@@ -360,30 +342,14 @@
         }
 
         @keyframes captionGalaxyReveal {
-            0%, 24% {
-                opacity: 0;
-                transform: translateY(10px);
-                letter-spacing: 0.22em;
-            }
-            42%, 68% {
-                opacity: 0.9;
-                transform: translateY(0);
-                letter-spacing: 0.38em;
-            }
-            100% {
-                opacity: 0;
-                transform: scale(1.8);
-                letter-spacing: 0.55em;
-            }
+            0%, 24% { opacity: 0; transform: translateY(10px); letter-spacing: 0.22em; }
+            42%, 68% { opacity: 0.9; transform: translateY(0); letter-spacing: 0.38em; }
+            100% { opacity: 0; transform: scale(1.8); letter-spacing: 0.55em; }
         }
 
         @keyframes introBgFadeOut {
-            0%, 74% {
-                opacity: 1;
-            }
-            100% {
-                opacity: 0;
-            }
+            0%, 74% { opacity: 1; }
+            100% { opacity: 0; }
         }
 
         .animate-gs-text {
@@ -399,7 +365,7 @@
         }
 
         /* =========================================
-           2. HERO CENTERED STAGGERED REVEAL & GALAXY RINGS
+           2. HERO CENTERED STAGGERED REVEAL & 3 ORBITAL LIGHTS
            ========================================= */
         .hero-mask {
             overflow: hidden;
@@ -435,31 +401,48 @@
         .delay-350 { transition-delay: 0.38s; }
         .delay-500 { transition-delay: 0.52s; }
 
-        /* Continuous Dark Maroon Orbital Lines in Hero */
-        @keyframes slowOrbitCW {
+        /* Orbital Rotations (Arah Gerak Berbeda-beda) */
+        @keyframes orbitRotateCW {
             from { transform: rotate(0deg); }
             to { transform: rotate(360deg); }
         }
-        @keyframes slowOrbitCCW {
+        @keyframes orbitRotateCCW {
             from { transform: rotate(360deg); }
             to { transform: rotate(0deg); }
+        }
+        @keyframes orbitRotateDiagonalCW {
+            from { transform: rotate(135deg); }
+            to { transform: rotate(495deg); }
         }
 
         .hero-galaxy-ring-outer {
             border: 1px solid rgba(122, 9, 28, 0.45);
             box-shadow: 0 0 60px rgba(122, 9, 28, 0.18), inset 0 0 50px rgba(122, 9, 28, 0.14);
-            animation: slowOrbitCW 48s linear infinite;
         }
 
         .hero-galaxy-ring-mid {
             border: 1px dashed rgba(181, 25, 52, 0.42);
-            animation: slowOrbitCCW 34s linear infinite;
         }
 
+        /* Orbit dalam dimiringkan secara diagonal agar arah lintasannya menyilang 2 orbit lainnya */
         .hero-galaxy-ring-inner {
-            border: 1px solid rgba(154, 15, 38, 0.38);
-            border-top-color: rgba(223, 190, 140, 0.35);
-            animation: slowOrbitCW 24s linear infinite;
+            border: 1px solid rgba(154, 15, 38, 0.42);
+            border-top-color: rgba(217, 70, 239, 0.4);
+            transform: perspective(800px) rotateX(26deg) rotateY(-22deg);
+        }
+
+        /* 3 Efek Cahaya Orbit (Awal Lancip & Akhir Lancip) */
+        .orbit-light-1 {
+            animation: orbitRotateCW 13s linear infinite;
+            will-change: transform;
+        }
+        .orbit-light-2 {
+            animation: orbitRotateCCW 9.5s linear infinite;
+            will-change: transform;
+        }
+        .orbit-light-3 {
+            animation: orbitRotateDiagonalCW 6.8s linear infinite;
+            will-change: transform;
         }
 
         /* =========================================
@@ -601,14 +584,8 @@
         }
 
         @keyframes pageFadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(14px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         /* Diagonal Section Divider */
@@ -657,7 +634,7 @@
     <div id="cursor-glow" class="cursor-glow hidden md:block"></div>
 
     <!-- =========================================
-         1. GALAXY WARP INTRO OVERLAY ("GS" - FONT TOTEM)
+         1. GALAXY WARP INTRO OVERLAY ("GS" - FONT TOTEM PERMANEN)
          ========================================= -->
     <div id="intro-screen" aria-hidden="true">
         <canvas id="intro-galaxy-canvas"></canvas>
@@ -696,14 +673,21 @@
     <main id="beranda-view" class="relative z-10">
         <!-- 2. CENTERED HERO SECTION -->
         <section id="top" class="min-h-screen w-full flex flex-col items-center justify-center px-6 relative overflow-hidden">
-            <!-- Architectural Galaxy Orbital Lines (Dark Maroon Nuance) -->
+            <!-- Architectural Galaxy Orbital Lines + 3 Cahaya Orbit Berujung Lancip -->
             <div class="absolute inset-0 pointer-events-none flex justify-center items-center">
+                <!-- Orbit 1 (Luar): Cahaya Crimson Ruby — Searah Jarum Jam -->
                 <div class="hero-galaxy-ring-outer w-[78vw] h-[78vw] max-w-[820px] max-h-[820px] rounded-full relative">
-                    <span class="absolute -top-1.5 left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-maroon-crimson shadow-[0_0_14px_#B51934]"></span>
+                    <div id="orbit-streak-1" class="orbit-light-1 absolute inset-0"></div>
                 </div>
-                <div class="hero-galaxy-ring-mid absolute w-[56vw] h-[56vw] max-w-[580px] max-h-[580px] rounded-full"></div>
+
+                <!-- Orbit 2 (Tengah): Cahaya Champagne Gold — Berlawanan Arah Jarum Jam -->
+                <div class="hero-galaxy-ring-mid absolute w-[56vw] h-[56vw] max-w-[580px] max-h-[580px] rounded-full">
+                    <div id="orbit-streak-2" class="orbit-light-2 absolute inset-0"></div>
+                </div>
+
+                <!-- Orbit 3 (Dalam): Cahaya Amethyst Violet — Lintasan Diagonal Miring -->
                 <div class="hero-galaxy-ring-inner absolute w-[36vw] h-[36vw] max-w-[380px] max-h-[380px] rounded-full">
-                    <span class="absolute bottom-3 right-6 w-2 h-2 rounded-full bg-champagne/80 shadow-[0_0_10px_#DFBE8C]"></span>
+                    <div id="orbit-streak-3" class="orbit-light-3 absolute inset-0"></div>
                 </div>
             </div>
 
@@ -1054,7 +1038,218 @@
 
     <script>
         // =========================================
-        // 0. KONFIGURASI ARTIKEL DARI FOLDER "artikel/"
+        // 0A. MANAJEMEN FONT PERMANEN & CACHE ANTI-MENUMPUK
+        // =========================================
+        const FONT_CACHE_BUCKET = 'gs-permanent-font-v1';
+        const FONT_LS_KEY = 'gs_totem_font_cache_v1';
+        const FONT_URL = 'totem.ttf';
+
+        async function pruneStaleFontCaches() {
+            if ('caches' in window) {
+                try {
+                    const keys = await caches.keys();
+                    await Promise.all(
+                        keys
+                            .filter(k => k.startsWith('gs-') && k !== FONT_CACHE_BUCKET)
+                            .map(k => caches.delete(k))
+                    );
+                    const cache = await caches.open(FONT_CACHE_BUCKET);
+                    const cachedRequests = await cache.keys();
+                    // Pastikan hanya ada 1 entri di cache agar tidak pernah menumpuk
+                    for (const req of cachedRequests) {
+                        if (!req.url.endsWith(FONT_URL)) {
+                            await cache.delete(req);
+                        }
+                    }
+                } catch (_) {}
+            }
+        }
+
+        function arrayBufferToBase64(buffer) {
+            const bytes = new Uint8Array(buffer);
+            const chunkSize = 0x8000;
+            let binary = '';
+            for (let i = 0; i < bytes.length; i += chunkSize) {
+                binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
+            }
+            return btoa(binary);
+        }
+
+        async function ensurePermanentTotemFont() {
+            await pruneStaleFontCaches();
+
+            let fontBuffer = null;
+
+            // 1. Cek dari Cache Storage permanen terlebih dahulu (tanpa download ulang)
+            if ('caches' in window) {
+                try {
+                    const cache = await caches.open(FONT_CACHE_BUCKET);
+                    let response = await cache.match(FONT_URL);
+                    if (!response) {
+                        const fetched = await fetch(FONT_URL, { cache: 'force-cache' });
+                        if (fetched && fetched.ok) {
+                            await cache.put(FONT_URL, fetched.clone());
+                            response = fetched;
+                        }
+                    }
+                    if (response) {
+                        fontBuffer = await response.arrayBuffer();
+                    }
+                } catch (_) {}
+            }
+
+            // 2. Fallback fetch jika Cache Storage tidak didukung (misal protokol file://)
+            if (!fontBuffer) {
+                try {
+                    const res = await fetch(FONT_URL, { cache: 'force-cache' });
+                    if (res.ok) {
+                        fontBuffer = await res.arrayBuffer();
+                    }
+                } catch (_) {}
+            }
+
+            // 3. Simpan salinan tunggal Base64 di localStorage (maks 1.5MB) agar render berikutnya 0ms
+            if (fontBuffer && fontBuffer.byteLength < 1572864) {
+                try {
+                    if (!localStorage.getItem(FONT_LS_KEY)) {
+                        const b64 = arrayBufferToBase64(fontBuffer);
+                        localStorage.setItem(FONT_LS_KEY, `data:font/truetype;base64,${b64}`);
+                    }
+                } catch (_) {}
+            }
+
+            // 4. Daftarkan langsung ke document.fonts agar permanen di memori browser
+            if (fontBuffer && 'FontFace' in window) {
+                try {
+                    const face = new FontFace('Totem', fontBuffer, {
+                        weight: '100 900',
+                        style: 'normal',
+                        display: 'block'
+                    });
+                    const loadedFace = await face.load();
+                    document.fonts.add(loadedFace);
+                } catch (_) {}
+            }
+
+            try {
+                await Promise.race([
+                    Promise.all([
+                        document.fonts.load('800 120px Totem'),
+                        document.fonts.ready
+                    ]),
+                    new Promise(resolve => setTimeout(resolve, 1200))
+                ]);
+            } catch (_) {}
+        }
+
+        // =========================================
+        // 0B. PEMBANGUN 3 EFEK CAHAYA ORBIT (AWAL LANCIP & AKHIR LANCIP)
+        // =========================================
+        function createTaperedOrbitArcSVG({ id, colorMain, colorCore, arcDeg = 68, maxHalfWidth = 3.2 }) {
+            const cx = 200;
+            const cy = 200;
+            const R = 200;
+            const steps = 36;
+            const startAngle = (-90 - arcDeg / 2) * (Math.PI / 180);
+            const endAngle = (-90 + arcDeg / 2) * (Math.PI / 180);
+
+            const outerPts = [];
+            const innerPts = [];
+            const coreOuterPts = [];
+            const coreInnerPts = [];
+
+            for (let i = 0; i <= steps; i++) {
+                const u = i / steps;
+                const theta = startAngle + u * (endAngle - startAngle);
+                // Profil lancip di awal (u=0) dan lancip di akhir (u=1)
+                const taper = Math.pow(Math.sin(Math.PI * u), 1.65);
+                const hw = maxHalfWidth * taper;
+                const coreHw = (maxHalfWidth * 0.38) * taper;
+
+                const cosT = Math.cos(theta);
+                const sinT = Math.sin(theta);
+
+                outerPts.push(`${(cx + (R + hw) * cosT).toFixed(2)},${(cy + (R + hw) * sinT).toFixed(2)}`);
+                innerPts.unshift(`${(cx + (R - hw) * cosT).toFixed(2)},${(cy + (R - hw) * sinT).toFixed(2)}`);
+
+                coreOuterPts.push(`${(cx + (R + coreHw) * cosT).toFixed(2)},${(cy + (R + coreHw) * sinT).toFixed(2)}`);
+                coreInnerPts.unshift(`${(cx + (R - coreHw) * cosT).toFixed(2)},${(cy + (R - coreHw) * sinT).toFixed(2)}`);
+            }
+
+            const mainPath = `M ${outerPts.join(' L ')} L ${innerPts.join(' L ')} Z`;
+            const corePath = `M ${coreOuterPts.join(' L ')} L ${coreInnerPts.join(' L ')} Z`;
+
+            const x1 = (cx + R * Math.cos(startAngle)).toFixed(2);
+            const y1 = (cy + R * Math.sin(startAngle)).toFixed(2);
+            const x2 = (cx + R * Math.cos(endAngle)).toFixed(2);
+            const y2 = (cy + R * Math.sin(endAngle)).toFixed(2);
+
+            return `
+                <svg viewBox="0 0 400 400" class="w-full h-full overflow-visible" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="grad-orbit-${id}" gradientUnits="userSpaceOnUse" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}">
+                            <stop offset="0%" stop-color="${colorMain}" stop-opacity="0" />
+                            <stop offset="22%" stop-color="${colorMain}" stop-opacity="0.9" />
+                            <stop offset="50%" stop-color="${colorCore}" stop-opacity="1" />
+                            <stop offset="78%" stop-color="${colorMain}" stop-opacity="0.9" />
+                            <stop offset="100%" stop-color="${colorMain}" stop-opacity="0" />
+                        </linearGradient>
+                        <filter id="glow-orbit-${id}" x="-35%" y="-35%" width="170%" height="170%">
+                            <feGaussianBlur stdDeviation="4.8" result="blur" />
+                            <feMerge>
+                                <feMergeNode in="blur" />
+                                <feMergeNode in="SourceGraphic" />
+                            </feMerge>
+                        </filter>
+                    </defs>
+                    <path d="${mainPath}" fill="url(#grad-orbit-${id})" opacity="0.58" filter="url(#glow-orbit-${id})" />
+                    <path d="${mainPath}" fill="url(#grad-orbit-${id})" />
+                    <path d="${corePath}" fill="${colorCore}" opacity="0.95" />
+                </svg>
+            `;
+        }
+
+        function initOrbitalLights() {
+            const s1 = document.getElementById('orbit-streak-1');
+            const s2 = document.getElementById('orbit-streak-2');
+            const s3 = document.getElementById('orbit-streak-3');
+
+            // 1. Orbit Luar: Crimson Ruby (Searah Jarum Jam)
+            if (s1) {
+                s1.innerHTML = createTaperedOrbitArcSVG({
+                    id: 'crimson',
+                    colorMain: '#FF2A55',
+                    colorCore: '#FFE0E6',
+                    arcDeg: 62,
+                    maxHalfWidth: 2.9
+                });
+            }
+
+            // 2. Orbit Tengah: Champagne Gold (Berlawanan Arah Jarum Jam)
+            if (s2) {
+                s2.innerHTML = createTaperedOrbitArcSVG({
+                    id: 'champagne',
+                    colorMain: '#DFBE8C',
+                    colorCore: '#FFFDF5',
+                    arcDeg: 72,
+                    maxHalfWidth: 3.4
+                });
+            }
+
+            // 3. Orbit Dalam: Amethyst Violet (Lintasan Diagonal Miring)
+            if (s3) {
+                s3.innerHTML = createTaperedOrbitArcSVG({
+                    id: 'violet',
+                    colorMain: '#D946EF',
+                    colorCore: '#FAE8FF',
+                    arcDeg: 82,
+                    maxHalfWidth: 4.0
+                });
+            }
+        }
+
+        // =========================================
+        // 0C. KONFIGURASI ARTIKEL DARI FOLDER "artikel/"
         // =========================================
         const DAFTAR_ARTIKEL = [
             {
@@ -1240,9 +1435,7 @@
                             }
                             adaPerubahan = true;
                         }
-                    } catch (_) {
-                        // Abaikan jika file belum dibuat
-                    }
+                    } catch (_) {}
                 }
             }
             if (adaPerubahan && !halamanArtikel.classList.contains('hidden')) {
@@ -1407,13 +1600,11 @@
                 const elapsed = now - startTime;
                 const progress = Math.min(elapsed / duration, 1);
 
-                // Speed ramps up dramatically during hyperspace jump
                 const speed = 14 + Math.pow(progress, 2.2) * 68;
 
                 ctx.fillStyle = 'rgba(14, 1, 4, 0.32)';
                 ctx.fillRect(0, 0, width, height);
 
-                // Subtle Dark Maroon Radial Grid Lines
                 ctx.save();
                 ctx.translate(cx, cy);
                 ctx.rotate(elapsed * 0.00035);
@@ -1433,7 +1624,6 @@
                 }
                 ctx.restore();
 
-                // Draw Warp Stars & Dark Maroon Light Streaks
                 for (let i = 0; i < stars.length; i++) {
                     const s = stars[i];
                     s.pz = s.z;
@@ -1486,7 +1676,6 @@
             gsLogo.classList.remove('animate-gs-text');
             if (gsCaption) gsCaption.classList.remove('animate-gs-caption');
 
-            // Restart CSS animations cleanly
             const animatedEls = introScreen.querySelectorAll('.intro-nebula-core, .intro-orbit-ring, .intro-shockwave');
             animatedEls.forEach(el => {
                 el.style.animation = 'none';
@@ -1556,7 +1745,6 @@
                     if (p.y < 0) p.y = h;
                     if (p.y > h) p.y = 0;
 
-                    // Draw star dot
                     ctx.beginPath();
                     ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
                     ctx.fillStyle = p.gold
@@ -1564,7 +1752,6 @@
                         : 'rgba(181, 25, 52, 0.65)';
                     ctx.fill();
 
-                    // Connect nearby stars with Dark Maroon constellation lines
                     for (let j = i + 1; j < nodes.length; j++) {
                         const p2 = nodes[j];
                         const dx = p.x - p2.x;
@@ -1581,7 +1768,6 @@
                         }
                     }
 
-                    // Connect to cursor with crimson-maroon energy thread
                     if (mouse.active) {
                         const mdx = p.x - mouse.x;
                         const mdy = p.y - mouse.y;
@@ -1608,7 +1794,6 @@
         // 4C. MODERN GEN-Z INTERACTIVE FX (3D TILT & MAGNETIC BUTTONS)
         // =========================================
         function initModernInteractions() {
-            // Magnetic Button Effect
             document.querySelectorAll('.magnetic-btn').forEach(btn => {
                 btn.addEventListener('mousemove', (e) => {
                     const rect = btn.getBoundingClientRect();
@@ -1645,12 +1830,16 @@
             });
         }
 
-        window.addEventListener('DOMContentLoaded', () => {
+        window.addEventListener('DOMContentLoaded', async () => {
+            initOrbitalLights();
             renderProjects('all');
             initScrollReveal();
             sinkronisasiMetadataOtomatis();
             initAmbientGalaxy();
             initModernInteractions();
+
+            // Tunggu font Totem permanen siap 100% agar intro tidak pernah menampilkan font polos sekilas
+            await ensurePermanentTotemFont();
 
             if (window.location.hash === '#artikel') {
                 introScreen.classList.add('is-hidden');
