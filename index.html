@@ -5,15 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>I Gede Suparyane — Portofolio Karya & Eksplorasi Web</title>
 
-    <!-- Preload Font Totem agar prioritas tertinggi -->
+    <!-- Preload Gambar Intro & Font Totem agar prioritas tertinggi -->
+    <link rel="preload" href="ikon/gbl.png" as="image">
     <link rel="preload" href="totem.ttf" as="font" type="font/truetype" crossorigin>
 
-    <!-- Injeksi Instan Font dari Cache Lokal Sebelum Render Pertama (Mencegah Font Polos Sekilas) -->
+    <!-- Injeksi Instan Font dari Cache Lokal Sebelum Render Pertama -->
     <script>
         (function injectCachedTotemSync() {
             const ACTIVE_LS_KEY = 'gs_totem_font_cache_v1';
             try {
-                // Bersihkan key cache lama di localStorage agar tidak menumpuk
                 for (let i = localStorage.length - 1; i >= 0; i--) {
                     const k = localStorage.key(i);
                     if (k && k.startsWith('gs_totem_font_cache_') && k !== ACTIVE_LS_KEY) {
@@ -165,7 +165,7 @@
         }
 
         /* =========================================
-           1. GALAXY WARP INTRO ANIMATION ("GS" - FONT TOTEM PERMANEN)
+           1. GALAXY WARP INTRO ANIMATION (GAMBAR "ikon/gbl.png")
            ========================================= */
         #intro-screen {
             position: fixed;
@@ -258,18 +258,17 @@
             justify-content: center;
         }
 
+        /* Ukuran gambar intro disamakan persis dengan ukuran "GS" sebelumnya */
         .gs-monogram {
-            font-family: 'Totem', sans-serif !important;
-            font-weight: 800;
-            font-size: clamp(5rem, 16vw, 12rem);
-            letter-spacing: -0.04em;
-            line-height: 1.1;
+            display: block;
+            height: clamp(5.5rem, 17.6vw, 13.2rem);
+            width: auto;
+            max-width: 72vw;
+            object-fit: contain;
             opacity: 0;
-            background: linear-gradient(180deg, #FFF5F6 15%, #F6E8EA 55%, #DFBE8C 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
             filter: drop-shadow(0 0 32px rgba(181, 25, 52, 0.75)) drop-shadow(0 0 70px rgba(122, 9, 28, 0.6));
             user-select: none;
+            pointer-events: none;
             will-change: transform, opacity, filter;
         }
 
@@ -424,7 +423,6 @@
             border: 1px dashed rgba(181, 25, 52, 0.42);
         }
 
-        /* Orbit dalam dimiringkan secara diagonal agar arah lintasannya menyilang 2 orbit lainnya */
         .hero-galaxy-ring-inner {
             border: 1px solid rgba(154, 15, 38, 0.42);
             border-top-color: rgba(217, 70, 239, 0.4);
@@ -634,7 +632,7 @@
     <div id="cursor-glow" class="cursor-glow hidden md:block"></div>
 
     <!-- =========================================
-         1. GALAXY WARP INTRO OVERLAY ("GS" - FONT TOTEM PERMANEN)
+         1. GALAXY WARP INTRO OVERLAY (GAMBAR "ikon/gbl.png")
          ========================================= -->
     <div id="intro-screen" aria-hidden="true">
         <canvas id="intro-galaxy-canvas"></canvas>
@@ -645,7 +643,7 @@
         <div class="intro-shockwave"></div>
         
         <div class="intro-monogram-wrap">
-            <div id="gs-logo" class="gs-monogram font-totem">GS</div>
+            <img id="gs-logo" src="ikon/gbl.png" alt="Logo Intro" class="gs-monogram" draggable="false">
             <span id="gs-caption" class="intro-cosmic-caption">Entering Space</span>
         </div>
     </div>
@@ -1055,7 +1053,6 @@
                     );
                     const cache = await caches.open(FONT_CACHE_BUCKET);
                     const cachedRequests = await cache.keys();
-                    // Pastikan hanya ada 1 entri di cache agar tidak pernah menumpuk
                     for (const req of cachedRequests) {
                         if (!req.url.endsWith(FONT_URL)) {
                             await cache.delete(req);
@@ -1080,7 +1077,6 @@
 
             let fontBuffer = null;
 
-            // 1. Cek dari Cache Storage permanen terlebih dahulu (tanpa download ulang)
             if ('caches' in window) {
                 try {
                     const cache = await caches.open(FONT_CACHE_BUCKET);
@@ -1098,7 +1094,6 @@
                 } catch (_) {}
             }
 
-            // 2. Fallback fetch jika Cache Storage tidak didukung (misal protokol file://)
             if (!fontBuffer) {
                 try {
                     const res = await fetch(FONT_URL, { cache: 'force-cache' });
@@ -1108,7 +1103,6 @@
                 } catch (_) {}
             }
 
-            // 3. Simpan salinan tunggal Base64 di localStorage (maks 1.5MB) agar render berikutnya 0ms
             if (fontBuffer && fontBuffer.byteLength < 1572864) {
                 try {
                     if (!localStorage.getItem(FONT_LS_KEY)) {
@@ -1118,7 +1112,6 @@
                 } catch (_) {}
             }
 
-            // 4. Daftarkan langsung ke document.fonts agar permanen di memori browser
             if (fontBuffer && 'FontFace' in window) {
                 try {
                     const face = new FontFace('Totem', fontBuffer, {
@@ -1161,7 +1154,6 @@
             for (let i = 0; i <= steps; i++) {
                 const u = i / steps;
                 const theta = startAngle + u * (endAngle - startAngle);
-                // Profil lancip di awal (u=0) dan lancip di akhir (u=1)
                 const taper = Math.pow(Math.sin(Math.PI * u), 1.65);
                 const hw = maxHalfWidth * taper;
                 const coreHw = (maxHalfWidth * 0.38) * taper;
@@ -1214,7 +1206,6 @@
             const s2 = document.getElementById('orbit-streak-2');
             const s3 = document.getElementById('orbit-streak-3');
 
-            // 1. Orbit Luar: Crimson Ruby (Searah Jarum Jam)
             if (s1) {
                 s1.innerHTML = createTaperedOrbitArcSVG({
                     id: 'crimson',
@@ -1225,7 +1216,6 @@
                 });
             }
 
-            // 2. Orbit Tengah: Champagne Gold (Berlawanan Arah Jarum Jam)
             if (s2) {
                 s2.innerHTML = createTaperedOrbitArcSVG({
                     id: 'champagne',
@@ -1236,7 +1226,6 @@
                 });
             }
 
-            // 3. Orbit Dalam: Amethyst Violet (Lintasan Diagonal Miring)
             if (s3) {
                 s3.innerHTML = createTaperedOrbitArcSVG({
                     id: 'violet',
@@ -1563,7 +1552,7 @@
         });
 
         // =========================================
-        // 4. GALAXY WARP INTRO SEQUENCE ("GS") & CANVAS ENGINE
+        // 4. GALAXY WARP INTRO SEQUENCE & CANVAS ENGINE
         // =========================================
         const introScreen = document.getElementById('intro-screen');
         const gsLogo = document.getElementById('gs-logo');
@@ -1830,6 +1819,18 @@
             });
         }
 
+        async function preloadIntroImage() {
+            if (!gsLogo) return;
+            try {
+                if (typeof gsLogo.decode === 'function') {
+                    await Promise.race([
+                        gsLogo.decode(),
+                        new Promise(resolve => setTimeout(resolve, 600))
+                    ]);
+                }
+            } catch (_) {}
+        }
+
         window.addEventListener('DOMContentLoaded', async () => {
             initOrbitalLights();
             renderProjects('all');
@@ -1838,8 +1839,10 @@
             initAmbientGalaxy();
             initModernInteractions();
 
-            // Tunggu font Totem permanen siap 100% agar intro tidak pernah menampilkan font polos sekilas
-            await ensurePermanentTotemFont();
+            await Promise.all([
+                ensurePermanentTotemFont(),
+                preloadIntroImage()
+            ]);
 
             if (window.location.hash === '#artikel') {
                 introScreen.classList.add('is-hidden');
