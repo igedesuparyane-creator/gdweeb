@@ -260,16 +260,35 @@
 
   <!-- ==================== STATIC BOTTOM FLOATING CHECKOUT BAR ==================== -->
   <div class="fixed bottom-3 left-0 right-0 z-30 px-3 sm:px-4 pointer-events-none">
-    <div class="max-w-3xl mx-auto pointer-events-auto neo-box rounded-2xl px-3.5 sm:px-4 py-3 flex items-center justify-between gap-2.5 sm:gap-3 border border-[#39FF14]/35 shadow-[0_12px_36px_rgba(0,0,0,0.65)]">
-      <div class="min-w-0 flex-1">
-        <div class="flex items-center gap-1.5">
-          <span class="inline-block w-2 h-2 rounded-full bg-[#39FF14] shadow-[0_0_8px_#39FF14]"></span>
-          <span id="bottomCartSummaryLabel" class="text-[11px] sm:text-xs font-semibold text-slate-400 truncate">
-            Keranjang masih kosong
-          </span>
-        </div>
-        <div id="bottomCartTotal" class="text-sm sm:text-lg font-extrabold text-white tracking-tight truncate">
-          Rp 0
+    <div class="max-w-3xl mx-auto pointer-events-auto neo-box rounded-2xl px-3 sm:px-4 py-3 flex items-center justify-between gap-2 sm:gap-3 border border-[#39FF14]/35 shadow-[0_12px_36px_rgba(0,0,0,0.65)]">
+      <!-- Left: Compact Neon Audio Toggle + Cart Total (Rp 0) -->
+      <div class="min-w-0 flex-1 flex items-center gap-2 sm:gap-2.5">
+        <button
+          id="audioToggleBtn"
+          type="button"
+          aria-label="Kontrol Backsound"
+          title="Mute / Unmute Backsound"
+          class="relative shrink-0 w-8 h-8 rounded-xl bg-[#0F1B15] hover:bg-[#162920] border border-[#39FF14]/35 hover:border-[#39FF14] text-[#39FF14] flex items-center justify-center transition-all active:scale-90"
+        >
+          <span id="audioPulseDot" class="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-slate-500"></span>
+          <svg id="audioIconOn" class="w-3.5 h-3.5 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zm4.54 3.46a5 5 0 010 7.07m2.83-9.9a9 9 0 010 12.73"/>
+          </svg>
+          <svg id="audioIconOff" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zm11 4l-6 6m0-6l6 6"/>
+          </svg>
+        </button>
+
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center gap-1.5">
+            <span class="inline-block w-1.5 h-1.5 rounded-full bg-[#39FF14] shadow-[0_0_8px_#39FF14]"></span>
+            <span id="bottomCartSummaryLabel" class="text-[11px] sm:text-xs font-semibold text-slate-400 truncate">
+              Keranjang masih kosong
+            </span>
+          </div>
+          <div id="bottomCartTotal" class="text-sm sm:text-lg font-extrabold text-white tracking-tight truncate">
+            Rp 0
+          </div>
         </div>
       </div>
 
@@ -488,23 +507,6 @@
 
   <!-- ==================== BACKGROUND AUDIO PLAYER ==================== -->
   <audio id="bgMusic" src="https://territorial-salmon-fw7anoni.edgeone.dev/" loop preload="auto"></audio>
-
-  <button
-    id="audioToggleBtn"
-    type="button"
-    aria-label="Kontrol Backsound"
-    title="Klik untuk Mute/Unmute Backsound"
-    class="fixed bottom-24 right-4 z-30 neo-box px-3 py-2 rounded-2xl border border-[#39FF14]/35 hover:border-[#39FF14] text-xs font-bold text-[#39FF14] flex items-center gap-2 shadow-[0_8px_24px_rgba(0,0,0,0.5)] transition-all active:scale-95"
-  >
-    <span id="audioPulseDot" class="w-2 h-2 rounded-full bg-slate-500"></span>
-    <svg id="audioIconOn" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zm4.54 3.46a5 5 0 010 7.07m2.83-9.9a9 9 0 010 12.73"/>
-    </svg>
-    <svg id="audioIconOff" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zm11 4l-6 6m0-6l6 6"/>
-    </svg>
-    <span id="audioStatusText" class="hidden sm:inline">Sound Off</span>
-  </button>
 
   <!-- ==================== APPLICATION SCRIPT ==================== -->
   <script>
@@ -1066,7 +1068,6 @@
       const audioIconOn = document.getElementById('audioIconOn');
       const audioIconOff = document.getElementById('audioIconOff');
       const audioPulseDot = document.getElementById('audioPulseDot');
-      const audioStatusText = document.getElementById('audioStatusText');
 
       bgMusic.volume = 0.45;
       let userManuallyMuted = false;
@@ -1077,13 +1078,11 @@
           audioIconOff.classList.add('hidden');
           audioPulseDot.classList.remove('bg-slate-500');
           audioPulseDot.classList.add('bg-[#39FF14]', 'animate-ping', 'shadow-[0_0_8px_#39FF14]');
-          audioStatusText.textContent = 'Sound On';
         } else {
           audioIconOn.classList.add('hidden');
           audioIconOff.classList.remove('hidden');
           audioPulseDot.classList.add('bg-slate-500');
           audioPulseDot.classList.remove('bg-[#39FF14]', 'animate-ping', 'shadow-[0_0_8px_#39FF14]');
-          audioStatusText.textContent = 'Sound Off';
         }
       }
 
@@ -1098,6 +1097,8 @@
       }
 
       function cleanupAutoPlayListeners() {
+        document.removeEventListener('mousemove', tryStartBacksound, true);
+        document.removeEventListener('pointermove', tryStartBacksound, true);
         window.removeEventListener('mousemove', tryStartBacksound);
         window.removeEventListener('pointermove', tryStartBacksound);
         window.removeEventListener('touchstart', tryStartBacksound);
@@ -1105,12 +1106,14 @@
       }
 
       // Trigger music automatically on mouse move (plus touch/click fallback for strict browsers)
+      document.addEventListener('mousemove', tryStartBacksound, { passive: true, capture: true });
+      document.addEventListener('pointermove', tryStartBacksound, { passive: true, capture: true });
       window.addEventListener('mousemove', tryStartBacksound, { passive: true });
       window.addEventListener('pointermove', tryStartBacksound, { passive: true });
       window.addEventListener('touchstart', tryStartBacksound, { passive: true });
       window.addEventListener('click', tryStartBacksound, { passive: true });
 
-      // Manual Mute / Unmute Toggle Button
+      // Manual Mute / Unmute Button
       audioToggleBtn.addEventListener('click', (e) => {
         e.stopPropagation();
         if (bgMusic.paused) {
@@ -1118,15 +1121,11 @@
           bgMusic.play().then(() => {
             syncAudioUI(true);
             cleanupAutoPlayListeners();
-            showToast('Backsound dinyalakan');
-          }).catch(() => {
-            showToast('Gagal memuat audio');
-          });
+          }).catch(() => {});
         } else {
           userManuallyMuted = true;
           bgMusic.pause();
           syncAudioUI(false);
-          showToast('Backsound dimatikan');
         }
       });
     });
