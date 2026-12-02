@@ -671,7 +671,7 @@
 </head>
 <body class="selection:bg-maroon-crimson selection:text-alabaster">
 
-    <!-- Backsound Website (Autoplay & Loop) -->
+    <!-- Backsound Website (Autoplay saat Kursor Bergerak / Interaksi & Loop) -->
     <audio id="bg-music" src="https://worried-ivory-mddorsws.edgeone.dev/" autoplay loop preload="auto" playsinline></audio>
 
     <!-- Floating Minimalist Audio Control -->
@@ -1091,7 +1091,7 @@
 
     <script>
         // =========================================
-        // 0. KONTROL BACKSOUND WEBSITE (AUTOPLAY + FALLBACK GESTURE)
+        // 0. KONTROL BACKSOUND WEBSITE (AUTOPLAY SAAT CURSOR BERGERAK)
         // =========================================
         const bgMusic = document.getElementById('bg-music');
         const bgMusicToggle = document.getElementById('bg-music-toggle');
@@ -1099,6 +1099,18 @@
         const bgMusicLabel = document.getElementById('bg-music-label');
 
         let userManuallyPaused = false;
+        let isAttemptingPlay = false;
+
+        const AUDIO_TRIGGER_EVENTS = [
+            'mousemove',
+            'pointermove',
+            'mouseover',
+            'wheel',
+            'pointerdown',
+            'click',
+            'touchstart',
+            'keydown'
+        ];
 
         function updateMusicUI(isPlaying) {
             if (!eqBars || !bgMusicLabel) return;
@@ -1118,34 +1130,50 @@
         }
 
         function removeAutoplayUnlockListeners() {
-            ['pointerdown', 'click', 'touchstart', 'keydown'].forEach(evt => {
-                document.removeEventListener(evt, handleFirstInteractionUnlock);
+            AUDIO_TRIGGER_EVENTS.forEach(evt => {
+                document.removeEventListener(evt, handleCursorAndInteractionUnlock);
+                window.removeEventListener(evt, handleCursorAndInteractionUnlock);
             });
         }
 
         async function tryPlayBacksound() {
-            if (!bgMusic || userManuallyPaused) return;
+            if (!bgMusic || userManuallyPaused || isAttemptingPlay) return;
+            if (!bgMusic.paused) {
+                updateMusicUI(true);
+                removeAutoplayUnlockListeners();
+                return;
+            }
+
+            isAttemptingPlay = true;
             try {
+                bgMusic.muted = false;
                 bgMusic.volume = 0.65;
                 await bgMusic.play();
                 updateMusicUI(true);
                 removeAutoplayUnlockListeners();
             } catch (_) {
                 updateMusicUI(false);
+            } finally {
+                isAttemptingPlay = false;
             }
         }
 
-        function handleFirstInteractionUnlock(e) {
-            if (bgMusicToggle && bgMusicToggle.contains(e.target)) return;
+        function handleCursorAndInteractionUnlock(e) {
+            if (bgMusicToggle && e && e.target && bgMusicToggle.contains(e.target)) return;
             tryPlayBacksound();
         }
 
-        ['pointerdown', 'click', 'touchstart', 'keydown'].forEach(evt => {
-            document.addEventListener(evt, handleFirstInteractionUnlock, { passive: true });
+        // Pasang pemicu langsung saat kursor mouse bergerak maupun interaksi lainnya
+        AUDIO_TRIGGER_EVENTS.forEach(evt => {
+            document.addEventListener(evt, handleCursorAndInteractionUnlock, { passive: true });
+            window.addEventListener(evt, handleCursorAndInteractionUnlock, { passive: true });
         });
 
         if (bgMusic) {
-            bgMusic.addEventListener('play', () => updateMusicUI(true));
+            bgMusic.addEventListener('play', () => {
+                updateMusicUI(true);
+                removeAutoplayUnlockListeners();
+            });
             bgMusic.addEventListener('pause', () => updateMusicUI(false));
             tryPlayBacksound();
         }
@@ -1157,6 +1185,7 @@
                     await tryPlayBacksound();
                 } else {
                     userManuallyPaused = true;
+                    removeAutoplayUnlockListeners();
                     bgMusic.pause();
                     updateMusicUI(false);
                 }
