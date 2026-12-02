@@ -623,9 +623,66 @@
             transform: rotate(0deg) scale(1.04);
             box-shadow: 0 0 24px rgba(181, 25, 52, 0.35);
         }
+
+        /* Minimalist Backsound Equalizer Bars */
+        .eq-bars {
+            display: inline-flex;
+            align-items: flex-end;
+            gap: 2.5px;
+            height: 12px;
+            width: 13px;
+        }
+        .eq-bars span {
+            display: block;
+            width: 2.5px;
+            border-radius: 2px;
+            background-color: #DFBE8C;
+            transition: height 0.25s ease, background-color 0.25s ease;
+        }
+        .eq-bars.is-playing span:nth-child(1) {
+            animation: eqPulse1 0.8s ease-in-out infinite alternate;
+        }
+        .eq-bars.is-playing span:nth-child(2) {
+            background-color: #B51934;
+            animation: eqPulse2 0.6s ease-in-out infinite alternate;
+        }
+        .eq-bars.is-playing span:nth-child(3) {
+            animation: eqPulse3 0.9s ease-in-out infinite alternate;
+        }
+        .eq-bars.is-paused span {
+            height: 3px !important;
+            background-color: #C7A4AA;
+            animation: none !important;
+        }
+
+        @keyframes eqPulse1 {
+            0% { height: 3px; }
+            100% { height: 12px; }
+        }
+        @keyframes eqPulse2 {
+            0% { height: 11px; }
+            100% { height: 4px; }
+        }
+        @keyframes eqPulse3 {
+            0% { height: 5px; }
+            100% { height: 12px; }
+        }
     </style>
 </head>
 <body class="selection:bg-maroon-crimson selection:text-alabaster">
+
+    <!-- Backsound Website (Autoplay & Loop) -->
+    <audio id="bg-music" src="https://worried-ivory-mddorsws.edgeone.dev/" autoplay loop preload="auto" playsinline></audio>
+
+    <!-- Floating Minimalist Audio Control -->
+    <button id="bg-music-toggle" type="button" aria-label="Kontrol Musik Latar" class="fixed bottom-6 left-6 z-30 inline-flex items-center gap-2.5 px-3.5 py-2 rounded-full bg-maroon-velvet/85 backdrop-blur-md border border-maroon-crimson/40 hover:border-champagne/55 text-alabaster text-xs font-mono shadow-[0_8px_24px_rgba(0,0,0,0.5)] transition-all duration-300 cursor-pointer">
+        <span id="eq-bars" class="eq-bars is-paused" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+        </span>
+        <span id="bg-music-label" class="text-champagne">Backsound</span>
+    </button>
 
     <!-- Ambient Galaxy Constellation Canvas (Dark Maroon Lines & Stars) -->
     <canvas id="ambient-galaxy-canvas" aria-hidden="true"></canvas>
@@ -1033,6 +1090,79 @@
     </div>
 
     <script>
+        // =========================================
+        // 0. KONTROL BACKSOUND WEBSITE (AUTOPLAY + FALLBACK GESTURE)
+        // =========================================
+        const bgMusic = document.getElementById('bg-music');
+        const bgMusicToggle = document.getElementById('bg-music-toggle');
+        const eqBars = document.getElementById('eq-bars');
+        const bgMusicLabel = document.getElementById('bg-music-label');
+
+        let userManuallyPaused = false;
+
+        function updateMusicUI(isPlaying) {
+            if (!eqBars || !bgMusicLabel) return;
+            if (isPlaying) {
+                eqBars.classList.remove('is-paused');
+                eqBars.classList.add('is-playing');
+                bgMusicLabel.textContent = 'Backsound';
+                bgMusicLabel.classList.remove('text-dusty');
+                bgMusicLabel.classList.add('text-champagne');
+            } else {
+                eqBars.classList.remove('is-playing');
+                eqBars.classList.add('is-paused');
+                bgMusicLabel.textContent = 'Backsound Off';
+                bgMusicLabel.classList.remove('text-champagne');
+                bgMusicLabel.classList.add('text-dusty');
+            }
+        }
+
+        function removeAutoplayUnlockListeners() {
+            ['pointerdown', 'click', 'touchstart', 'keydown'].forEach(evt => {
+                document.removeEventListener(evt, handleFirstInteractionUnlock);
+            });
+        }
+
+        async function tryPlayBacksound() {
+            if (!bgMusic || userManuallyPaused) return;
+            try {
+                bgMusic.volume = 0.65;
+                await bgMusic.play();
+                updateMusicUI(true);
+                removeAutoplayUnlockListeners();
+            } catch (_) {
+                updateMusicUI(false);
+            }
+        }
+
+        function handleFirstInteractionUnlock(e) {
+            if (bgMusicToggle && bgMusicToggle.contains(e.target)) return;
+            tryPlayBacksound();
+        }
+
+        ['pointerdown', 'click', 'touchstart', 'keydown'].forEach(evt => {
+            document.addEventListener(evt, handleFirstInteractionUnlock, { passive: true });
+        });
+
+        if (bgMusic) {
+            bgMusic.addEventListener('play', () => updateMusicUI(true));
+            bgMusic.addEventListener('pause', () => updateMusicUI(false));
+            tryPlayBacksound();
+        }
+
+        if (bgMusicToggle && bgMusic) {
+            bgMusicToggle.addEventListener('click', async () => {
+                if (bgMusic.paused) {
+                    userManuallyPaused = false;
+                    await tryPlayBacksound();
+                } else {
+                    userManuallyPaused = true;
+                    bgMusic.pause();
+                    updateMusicUI(false);
+                }
+            });
+        }
+
         // =========================================
         // 0A. MANAJEMEN FONT PERMANEN & CACHE ANTI-MENUMPUK
         // =========================================
@@ -1656,6 +1786,7 @@
         }
 
         function playGsIntro() {
+            tryPlayBacksound();
             document.body.classList.remove('hero-revealed');
             document.body.style.overflow = 'hidden';
 
@@ -1830,6 +1961,7 @@
         }
 
         window.addEventListener('DOMContentLoaded', async () => {
+            tryPlayBacksound();
             initOrbitalLights();
             renderProjects('all');
             initScrollReveal();
