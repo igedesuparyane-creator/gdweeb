@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MADENIRJANE — Solusi Crop Protection Petani Muda</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Space Grotesk"', 'sans-serif'],
+          },
+          colors: {
+            neon: {
+              DEFAULT: '#39FF14',
+              soft: '#ECFFE6',
+              border: '#86EFAC',
+              dark: '#052E16',
+              accent: '#16A34A'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom scrollbar hiding for horizontal category strip */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Ambient Neon Mesh Background */
+    .neon-ambient-bg {
+      background-color: #070D0A;
+      background-image:
+        radial-gradient(circle at 12% 0%, rgba(57, 255, 20, 0.13) 0%, transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(0, 255, 102, 0.08) 0%, transparent 38%),
+        linear-gradient(rgba(57, 255, 20, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(57, 255, 20, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+    }
+
+    /* Modern Bento / Glassmorphic Box */
+    .neo-box {
+      background: rgba(13, 23, 18, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(57, 255, 20, 0.2);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+
+    .neo-box-hover {
+      transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.24s ease, box-shadow 0.24s ease;
+    }
+
+    .neo-box-hover:hover {
+      border-color: rgba(57, 255, 20, 0.65);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 22px rgba(57, 255, 20, 0.14);
+      transform: translateY(-2px);
+    }
+
+    .neon-glow-btn {
+      box-shadow: 0 0 20px rgba(57, 255, 20, 0.32);
+    }
+
+    .neon-glow-btn:hover:not(:disabled) {
+      box-shadow: 0 0 28px rgba(57, 255, 20, 0.52);
+    }
+
+    /* Splash Screen Animation */
+    @keyframes splashLogoReveal {
+      0% {
+        opacity: 0;
+        transform: translateY(14px) scale(0.96);
+        letter-spacing: 0.08em;
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        letter-spacing: -0.03em;
+      }
+    }
+
+    @keyframes progressSweep {
+      0% { transform: scaleX(0); }
+      100% { transform: scaleX(1); }
+    }
+
+    .splash-logo {
+      animation: splashLogoReveal 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .splash-bar {
+      transform-origin: left;
+      animation: progressSweep 1.05s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+    }
+
+    .splash-exit {
+      opacity: 0;
+      transform: translateY(-100%);
+      transition: transform 0.55s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.45s ease;
+      pointer-events: none;
+    }
+
+    /* Subtle product card entrance */
+    @keyframes cardFadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .product-card-anim {
+      animation: cardFadeUp 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+  </style>
+</head>
+<body class="neon-ambient-bg text-slate-100 font-sans antialiased selection:bg-[#39FF14] selection:text-[#052E16] pb-32 min-h-screen">
+
+  <!-- ==================== INTRO SPLASH SCREEN ==================== -->
+  <div id="splashScreen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#050A07] text-white">
+    <div class="absolute w-72 h-72 rounded-full bg-[#39FF14]/15 blur-3xl pointer-events-none"></div>
+    <div class="relative flex flex-col items-center px-6">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#39FF14]/12 border border-[#39FF14]/45 text-[#39FF14] text-xs font-semibold tracking-wider uppercase mb-4 shadow-[0_0_20px_rgba(57,255,20,0.2)]">
+        <span class="w-2 h-2 rounded-full bg-[#39FF14] animate-ping"></span>
+        Agri-Tech Crop Care
+      </div>
+      <h1 class="splash-logo font-display text-4xl sm:text-5xl font-bold tracking-tight text-white flex items-center gap-2">
+        MADENIRJANE<span class="inline-block w-3.5 h-3.5 rounded-sm bg-[#39FF14] shadow-[0_0_16px_#39FF14]"></span>
+      </h1>
+      <p class="mt-2.5 text-xs sm:text-sm text-emerald-200/75 font-medium tracking-wide">
+        Proteksi Tanaman Generasi Baru
+      </p>
+      <!-- Minimal Neon Progress Line -->
+      <div class="w-48 h-1.5 bg-white/10 rounded-full overflow-hidden mt-6 p-[1px] border border-[#39FF14]/25">
+        <div class="splash-bar w-full h-full bg-[#39FF14] rounded-full shadow-[0_0_12px_#39FF14]"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== STICKY TOP HEADER ==================== -->
+  <header class="sticky top-0 z-30 bg-[#070D0A]/85 backdrop-blur-xl border-b border-[#39FF14]/20">
+    <div class="max-w-3xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+      
+      <!-- Top-Left: Brand Wordmark -->
+      <a href="#" onclick="resetAll(event)" class="shrink-0 flex items-center gap-2 group focus:outline-none">
+        <span class="w-2.5 h-6 rounded-sm bg-[#39FF14] shadow-[0_0_12px_rgba(57,255,20,0.7)] transition-transform duration-200 group-hover:scale-y-110"></span>
+        <span class="font-display font-bold text-lg sm:text-xl tracking-tight text-white">
+          MADENIRJANE
+        </span>
+      </a>
+
+      <!-- Top-Center: Modern Sleek Search Box -->
+      <div class="flex-1 max-w-md mx-1 sm:mx-3">
+        <div class="relative flex items-center group">
+          <svg class="w-4 h-4 text-[#39FF14]/80 absolute left-3.5 pointer-events-none transition-colors group-focus-within:text-[#39FF14]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path stroke-linecap="round" d="M20 20l-3.5-3.5"></path>
+          </svg>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Cari obat hama, jamur, gulma..."
+            autocomplete="off"
+            class="w-full h-10 pl-10 pr-8 text-sm bg-[#0F1B15]/95 hover:bg-[#13221B] focus:bg-[#122119] text-white placeholder-slate-400 rounded-2xl border border-[#39FF14]/25 focus:border-[#39FF14] focus:ring-2 focus:ring-[#39FF14]/20 outline-none transition-all shadow-inner"
+          />
+          <!-- Subtle clear icon inside input (non-intrusive) -->
+          <button
+            id="clearSearchBtn"
+            type="button"
+            aria-label="Hapus pencarian"
+            class="hidden absolute right-2.5 p-1 text-slate-400 hover:text-[#39FF14] rounded-lg transition-colors"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Top-Right: Tokopedia-Style Neon Cart Button -->
+      <button
+        id="openCartBtn"
+        type="button"
+        aria-label="Buka Keranjang"
+        class="relative shrink-0 w-10 h-10 flex items-center justify-center rounded-2xl bg-[#0F1B15] hover:bg-[#162920] text-slate-100 hover:text-[#39FF14] border border-[#39FF14]/25 hover:border-[#39FF14] transition-all active:scale-95"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-1.5 6h12.5M9 21a1 1 0 100-2 1 1 0 000 2zm9 0a1 1 0 100-2 1 1 0 000 2z"/>
+        </svg>
+        <span
+          id="headerCartBadge"
+          class="hidden absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1.5 rounded-full bg-[#39FF14] text-[#052E16] text-[11px] font-extrabold flex items-center justify-center shadow-[0_0_12px_rgba(57,255,20,0.75)] border-2 border-[#070D0A]"
+        >
+          0
+        </span>
+      </button>
+
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
+  <main class="max-w-3xl mx-auto px-4 pt-5">
+
+    <!-- Horizontal Category Bar (Icon above Label) -->
+    <section aria-label="Kategori Produk" class="mb-6">
+      <div id="categoryStrip" class="flex items-stretch gap-2.5 overflow-x-auto no-scrollbar py-1">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- Category Title & Counter Header above Grid -->
+    <section class="mb-4 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <span class="w-1.5 h-5 rounded-full bg-[#39FF14] shadow-[0_0_10px_#39FF14]"></span>
+        <h2 id="activeCategoryHeading" class="text-lg sm:text-xl font-bold tracking-tight text-white">
+          Semua
+        </h2>
+      </div>
+      <span id="productCountLabel" class="text-xs font-semibold text-[#39FF14] bg-[#0F1B15] px-3 py-1 rounded-xl border border-[#39FF14]/25">
+        8 Produk
+      </span>
+    </section>
+
+    <!-- 2-Column Product Grid -->
+    <section id="productGrid" class="grid grid-cols-2 gap-3.5 sm:gap-5">
+      <!-- Product Cards Injected Here -->
+    </section>
+
+    <!-- Empty Search State -->
+    <div id="emptyState" class="hidden py-16 text-center neo-box rounded-2xl mt-2">
+      <div class="w-12 h-12 rounded-2xl bg-[#39FF14]/10 border border-[#39FF14]/30 text-[#39FF14] flex items-center justify-center mx-auto mb-3">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path stroke-linecap="round" d="M20 20l-3.5-3.5"></path>
+        </svg>
+      </div>
+      <p class="text-sm font-bold text-white">Produk tidak ditemukan</p>
+      <p class="text-xs text-slate-400 mt-1">Coba kata kunci lain atau pilih kategori berbeda.</p>
+      <button onclick="resetAll()" class="mt-4 px-4 py-2 text-xs font-bold rounded-xl bg-[#39FF14] text-[#052E16] neon-glow-btn transition">
+        Tampilkan Semua
+      </button>
+    </div>
+
+  </main>
+
+  <!-- ==================== STATIC BOTTOM FLOATING CHECKOUT BAR ==================== -->
+  <div class="fixed bottom-3 left-0 right-0 z-30 px-3 sm:px-4 pointer-events-none">
+    <div class="max-w-3xl mx-auto pointer-events-auto neo-box rounded-2xl px-3.5 sm:px-4 py-3 flex items-center justify-between gap-2.5 sm:gap-3 border border-[#39FF14]/35 shadow-[0_12px_36px_rgba(0,0,0,0.65)]">
+      <div class="min-w-0 flex-1">
+        <div class="flex items-center gap-1.5">
+          <span class="inline-block w-2 h-2 rounded-full bg-[#39FF14] shadow-[0_0_8px_#39FF14]"></span>
+          <span id="bottomCartSummaryLabel" class="text-[11px] sm:text-xs font-semibold text-slate-400 truncate">
+            Keranjang masih kosong
+          </span>
+        </div>
+        <div id="bottomCartTotal" class="text-sm sm:text-lg font-extrabold text-white tracking-tight truncate">
+          Rp 0
+        </div>
+      </div>
+
+      <div class="shrink-0 flex items-center gap-2">
+        <!-- Consultation Button -->
+        <button
+          id="consultBtn"
+          type="button"
+          aria-label="Konsultasi Agronomi"
+          class="px-3 sm:px-4 py-3 rounded-xl font-bold text-xs sm:text-sm bg-[#101E17] hover:bg-[#162B21] text-[#39FF14] border border-[#39FF14]/40 hover:border-[#39FF14] active:scale-[0.98] transition-all flex items-center gap-1.5"
+        >
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
+          </svg>
+          <span>Konsultasi</span>
+        </button>
+
+        <!-- Primary Buy Now Button -->
+        <button
+          id="buyNowBtn"
+          type="button"
+          class="px-4 sm:px-6 py-3 rounded-xl font-extrabold text-xs sm:text-sm bg-[#39FF14] text-[#052E16] hover:bg-[#4dff2b] active:scale-[0.98] transition-all neon-glow-btn flex items-center gap-1.5 disabled:opacity-35 disabled:shadow-none disabled:cursor-not-allowed"
+        >
+          <span>Beli Sekarang</span>
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOKOPEDIA-STYLE CART DRAWER ==================== -->
+  <div id="cartDrawerBackdrop" class="fixed inset-0 z-40 bg-black/75 backdrop-blur-xs hidden opacity-0 transition-opacity duration-200"></div>
+
+  <aside
+    id="cartDrawer"
+    aria-label="Keranjang Belanja"
+    class="fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-[#0B140F] border-l border-[#39FF14]/25 shadow-2xl transform translate-x-full transition-transform duration-300 ease-out flex flex-col"
+  >
+    <!-- Drawer Header -->
+    <div class="px-5 h-16 border-b border-[#39FF14]/20 flex items-center justify-between bg-[#070D0A]">
+      <div class="flex items-center gap-2.5">
+        <span class="w-2.5 h-2.5 rounded-full bg-[#39FF14] shadow-[0_0_8px_#39FF14]"></span>
+        <h3 class="font-display font-bold text-base text-white">Keranjang MADENIRJANE</h3>
+        <span id="drawerItemCount" class="text-xs font-bold px-2.5 py-0.5 rounded-lg bg-[#39FF14]/15 text-[#39FF14] border border-[#39FF14]/35">
+          0 item
+        </span>
+      </div>
+      <button id="closeCartBtn" type="button" class="p-2 text-slate-400 hover:text-[#39FF14] rounded-xl hover:bg-white/5 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Drawer Items List -->
+    <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-3">
+      <!-- Cart Items Injected Here -->
+    </div>
+
+    <!-- Drawer Footer -->
+    <div class="p-5 border-t border-[#39FF14]/20 bg-[#070D0A]">
+      <div class="flex items-center justify-between mb-3.5">
+        <span class="text-xs font-medium text-slate-400">Total Pembayaran</span>
+        <span id="drawerTotalPrice" class="text-lg font-extrabold text-white">Rp 0</span>
+      </div>
+      <button
+        id="drawerCheckoutBtn"
+        type="button"
+        class="w-full py-3.5 rounded-xl font-extrabold text-sm bg-[#39FF14] text-[#052E16] hover:bg-[#4dff2b] active:scale-[0.99] transition neon-glow-btn disabled:opacity-35 disabled:shadow-none disabled:cursor-not-allowed"
+      >
+        Lanjut Beli Sekarang
+      </button>
+    </div>
+  </aside>
+
+  <!-- ==================== CHECKOUT CONFIRMATION MODAL ==================== -->
+  <div id="checkoutModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-xs">
+    <div class="bg-[#0C1611] text-white w-full max-w-md rounded-2xl border border-[#39FF14]/35 shadow-[0_0_40px_rgba(57,255,20,0.15)] overflow-hidden">
+      <div class="px-5 py-4 bg-[#070D0A] border-b border-[#39FF14]/20 flex items-center justify-between">
+        <div>
+          <h3 class="font-display font-bold text-base tracking-tight text-white">Ringkasan Pesanan</h3>
+          <p class="text-[11px] text-[#39FF14]">Siap kirim ke lahan pertanianmu</p>
+        </div>
+        <button id="closeCheckoutModalBtn" type="button" class="text-slate-400 hover:text-[#39FF14] p-1">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-5">
+        <div id="checkoutSummaryList" class="max-h-48 overflow-y-auto divide-y divide-[#39FF14]/15 text-sm">
+          <!-- Summary items -->
+        </div>
+
+        <div class="mt-4 pt-3 border-t border-[#39FF14]/20 flex items-center justify-between">
+          <span class="text-xs font-semibold text-slate-400">Total Tagihan</span>
+          <span id="checkoutModalTotal" class="text-lg font-extrabold text-[#39FF14]">Rp 0</span>
+        </div>
+
+        <div class="mt-4">
+          <label for="farmerNameInput" class="block text-xs font-bold text-slate-300 mb-1.5">Nama Pemesan / Kelompok Tani</label>
+          <input
+            id="farmerNameInput"
+            type="text"
+            placeholder="Contoh: Raka — Tani Muda Subang"
+            class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-[#070D0A] text-white placeholder-slate-500 border border-[#39FF14]/25 focus:border-[#39FF14] focus:ring-2 focus:ring-[#39FF14]/20 outline-none"
+          />
+        </div>
+
+        <div class="mt-5 grid grid-cols-2 gap-2.5">
+          <button
+            id="confirmOrderBtn"
+            type="button"
+            class="col-span-2 py-3.5 rounded-xl font-extrabold text-sm bg-[#39FF14] text-[#052E16] hover:bg-[#4dff2b] active:scale-[0.99] transition neon-glow-btn"
+          >
+            Konfirmasi Pesanan Sekarang
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== AGRONOMY CONSULTATION MODAL ==================== -->
+  <div id="consultModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-xs">
+    <div class="bg-[#0C1611] text-white w-full max-w-md rounded-2xl border border-[#39FF14]/35 shadow-[0_0_40px_rgba(57,255,20,0.15)] overflow-hidden">
+      <div class="px-5 py-4 bg-[#070D0A] border-b border-[#39FF14]/20 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#39FF14] animate-pulse shadow-[0_0_10px_#39FF14]"></span>
+          <div>
+            <h3 class="font-display font-bold text-base tracking-tight text-white">Konsultasi Agronomi</h3>
+            <p class="text-[11px] text-[#39FF14]">Tim Ahli Tani Muda MADENIRJANE • Online</p>
+          </div>
+        </div>
+        <button id="closeConsultModalBtn" type="button" class="text-slate-400 hover:text-[#39FF14] p-1">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <form id="consultForm" class="p-5 space-y-3.5">
+        <div>
+          <label for="cropTypeSelect" class="block text-xs font-bold text-slate-300 mb-1.5">Komoditas / Jenis Tanaman</label>
+          <select
+            id="cropTypeSelect"
+            class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-[#070D0A] text-white border border-[#39FF14]/25 focus:border-[#39FF14] outline-none"
+          >
+            <option value="Cabai & Hortikultura">Cabai & Hortikultura</option>
+            <option value="Padi & Palawija">Padi & Palawija</option>
+            <option value="Jagung">Jagung</option>
+            <option value="Bawang Merah">Bawang Merah</option>
+            <option value="Buah-buahan / Perkebunan">Buah-buahan / Perkebunan</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-300 mb-1.5">Fokus Kendala di Lahan</label>
+          <div class="grid grid-cols-3 gap-2">
+            <label class="cursor-pointer">
+              <input type="radio" name="issueType" value="Hama & Ulat" checked class="peer sr-only">
+              <div class="text-center py-2 px-2 rounded-xl text-xs font-semibold bg-[#070D0A] text-slate-300 border border-[#39FF14]/20 peer-checked:bg-[#39FF14]/15 peer-checked:text-[#39FF14] peer-checked:border-[#39FF14] transition">
+                Hama / Ulat
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="issueType" value="Jamur & Patek" class="peer sr-only">
+              <div class="text-center py-2 px-2 rounded-xl text-xs font-semibold bg-[#070D0A] text-slate-300 border border-[#39FF14]/20 peer-checked:bg-[#39FF14]/15 peer-checked:text-[#39FF14] peer-checked:border-[#39FF14] transition">
+                Jamur / Patek
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="issueType" value="Gulma / Rumput" class="peer sr-only">
+              <div class="text-center py-2 px-2 rounded-xl text-xs font-semibold bg-[#070D0A] text-slate-300 border border-[#39FF14]/20 peer-checked:bg-[#39FF14]/15 peer-checked:text-[#39FF14] peer-checked:border-[#39FF14] transition">
+                Gulma
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <label for="consultSymptomInput" class="block text-xs font-bold text-slate-300 mb-1.5">Ceritakan Gejala Tanaman</label>
+          <textarea
+            id="consultSymptomInput"
+            rows="3"
+            placeholder="Contoh: Daun cabai keriting di pucuk dan ada bercak kuning sejak 3 hari lalu..."
+            class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-[#070D0A] text-white placeholder-slate-500 border border-[#39FF14]/25 focus:border-[#39FF14] focus:ring-2 focus:ring-[#39FF14]/20 outline-none resize-none"
+          ></textarea>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full py-3.5 rounded-xl font-extrabold text-sm bg-[#39FF14] text-[#052E16] hover:bg-[#4dff2b] active:scale-[0.99] transition neon-glow-btn flex items-center justify-center gap-2"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
+          </svg>
+          <span>Kirim ke Ahli Agronomi</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div
+    id="toastEl"
+    class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 -translate-y-2 transition-all duration-200"
+  >
+    <div class="px-4 py-2.5 rounded-2xl bg-[#0A140F]/95 backdrop-blur-md text-white text-xs font-semibold shadow-[0_8px_24px_rgba(0,0,0,0.5)] border border-[#39FF14]/60 flex items-center gap-2 whitespace-nowrap">
+      <span class="w-2 h-2 rounded-full bg-[#39FF14] shadow-[0_0_8px_#39FF14]"></span>
+      <span id="toastMessage">Ditambahkan ke keranjang</span>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    // 1. Category Definitions (Exact Order Requested: semua, insektisida, fungisida, herbisida)
+    const CATEGORIES = [
+      {
+        id: 'semua',
+        label: 'Semua',
+        icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+                <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+              </svg>`
+      },
+      {
+        id: 'insektisida',
+        label: 'Insektisida',
+        icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a4 4 0 014 4v5a4 4 0 01-8 0v-5a4 4 0 014-4zm-4 4H5m14 0h-3m-8 4H5m14 0h-3M9 6L7 4m8 2l2-2"/>
+              </svg>`
+      },
+      {
+        id: 'fungisida',
+        label: 'Fungisida',
+        icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c-4.5 0-8 3.2-8 7.2 0 1.8.8 3.3 2 4.3h12c1.2-1 2-2.5 2-4.3C20 6.2 16.5 3 12 3z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 14.5V19a2 2 0 104 0v-4.5"/>
+              </svg>`
+      },
+      {
+        id: 'herbisida',
+        label: 'Herbisida',
+        icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 20V9m0 0c0-3.5-3-6-6-6 0 3.5 2.5 6 6 6zm0 3c0-3 2.5-5.5 6-5.5 0 3-2.5 5.5-6 5.5z"/>
+                <path stroke-linecap="round" d="M5 20h14"/>
+              </svg>`
+      }
+    ];
+
+    // 2. Curated Agricultural Products for Young Farmers
+    const PRODUCTS = [
+      {
+        id: 'mdn-01',
+        name: 'CYPER-X 250EC Pembasmi Ulat & Trips',
+        category: 'insektisida',
+        volume: '250 ml',
+        activeIngredient: 'Emamektin Benzoat 25g/l',
+        price: 88000,
+        badge: 'Terlaris',
+        accent: '#39FF14',
+        bottleColor: '#0F172A'
+      },
+      {
+        id: 'mdn-02',
+        name: 'FUNGICORE 75WP Anti Patek & Busuk Daun',
+        category: 'fungisida',
+        volume: '500 gr',
+        activeIngredient: 'Mankozeb + Simoksanil',
+        price: 76000,
+        badge: 'Sistemik',
+        accent: '#38BDF8',
+        bottleColor: '#0C4A6E'
+      },
+      {
+        id: 'mdn-03',
+        name: 'WEEDZERO 480SL Pembersih Gulma Cepat',
+        category: 'herbisida',
+        volume: '1 Liter',
+        activeIngredient: 'Isopropil Amina Glifosat',
+        price: 92000,
+        badge: 'Tuntas Akar',
+        accent: '#FACC15',
+        bottleColor: '#1E293B'
+      },
+      {
+        id: 'mdn-04',
+        name: 'ABAMECT PRO 36EC Pengendali Tungau',
+        category: 'insektisida',
+        volume: '100 ml',
+        activeIngredient: 'Abamektin 36 g/l',
+        price: 65000,
+        badge: 'Dosis Hemat',
+        accent: '#39FF14',
+        bottleColor: '#052E16'
+      },
+      {
+        id: 'mdn-05',
+        name: 'AZOXY SHIELD 250SC Booster Daun Hijau',
+        category: 'fungisida',
+        volume: '250 ml',
+        activeIngredient: 'Azoksistrobin + Difenokonazol',
+        price: 118000,
+        badge: 'ZPT Aktif',
+        accent: '#38BDF8',
+        bottleColor: '#1E1B4B'
+      },
+      {
+        id: 'mdn-06',
+        name: 'PARA-STRIKE 276SL Kontak Lahan Kering',
+        category: 'herbisida',
+        volume: '1 Liter',
+        activeIngredient: 'Parakuat Diklorida',
+        price: 84000,
+        badge: 'Reaksi 2 Jam',
+        accent: '#FACC15',
+        bottleColor: '#18181B'
+      },
+      {
+        id: 'mdn-07',
+        name: 'IMIDA-PULSE 200SL Kutu Kebul & Wereng',
+        category: 'insektisida',
+        volume: '250 ml',
+        activeIngredient: 'Imidakloprid 200 g/l',
+        price: 72000,
+        badge: 'Proteksi 14 Hari',
+        accent: '#39FF14',
+        bottleColor: '#0F172A'
+      },
+      {
+        id: 'mdn-08',
+        name: 'PROPINEB MAX 70WP Pelindung Buah & Umbi',
+        category: 'fungisida',
+        volume: '400 gr',
+        activeIngredient: 'Propineb + Zinc++',
+        price: 69000,
+        badge: 'Plus Zinc',
+        accent: '#38BDF8',
+        bottleColor: '#0F172A'
+      }
+    ];
+
+    // 3. Application State
+    let activeCategory = 'semua';
+    let searchQuery = '';
+    let cart = {}; // { productId: quantity }
+    let toastTimer = null;
+
+    // 4. Helper Formatters
+    const formatRupiah = (amount) => {
+      return 'Rp ' + amount.toLocaleString('id-ID');
+    };
+
+    // Custom Crisp SVG Packaging Illustration for each product
+    function generateProductIllustration(product) {
+      const catLabel = product.category.toUpperCase();
+      return `
+        <div class="relative w-full aspect-[4/3] bg-gradient-to-b from-[#101E17] to-[#09120D] rounded-xl overflow-hidden flex items-center justify-center border border-[#39FF14]/15 group-hover:border-[#39FF14]/45 transition-all">
+          <!-- Subtle neon grid & ambient glow -->
+          <div class="absolute inset-0 opacity-25" style="background-image: radial-gradient(#39FF14 0.8px, transparent 0.8px); background-size: 12px 12px;"></div>
+          <div class="absolute w-24 h-24 rounded-full blur-2xl opacity-25 transition-opacity group-hover:opacity-45" style="background: ${product.accent};"></div>
+          
+          <!-- Top-left badge -->
+          <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-lg text-[10px] font-bold tracking-wide bg-[#070D0A]/90 text-[#39FF14] border border-[#39FF14]/35 backdrop-blur-xs">
+            ${product.badge}
+          </span>
+
+          <!-- Volume badge -->
+          <span class="absolute bottom-2 right-2.5 px-2 py-0.5 rounded-lg text-[10px] font-semibold bg-white/10 text-slate-200 border border-white/10 backdrop-blur-xs">
+            ${product.volume}
+          </span>
+
+          <!-- Modern Agro Bottle / Pouch SVG -->
+          <svg class="relative z-10 w-24 h-24 sm:w-28 sm:h-28 drop-shadow-[0_8px_14px_rgba(0,0,0,0.6)] transition-transform duration-300 group-hover:scale-105" viewBox="0 0 120 120" fill="none">
+            <!-- Cap -->
+            <rect x="47" y="12" width="26" height="11" rx="3" fill="#334155"/>
+            <rect x="44" y="21" width="32" height="5" rx="2" fill="${product.accent}"/>
+            <!-- Neck -->
+            <path d="M48 26H72L78 38H42L48 26Z" fill="#1E293B"/>
+            <!-- Main Bottle Body -->
+            <rect x="34" y="37" width="52" height="68" rx="10" fill="${product.bottleColor}" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
+            <!-- Side Highlight -->
+            <rect x="38" y="42" width="5" height="58" rx="2.5" fill="white" fill-opacity="0.14"/>
+            <!-- Modern Label -->
+            <rect x="44" y="47" width="38" height="46" rx="5" fill="#F8FAFC"/>
+            <rect x="44" y="47" width="38" height="11" rx="3" fill="${product.accent}"/>
+            <text x="63" y="54.5" text-anchor="middle" fill="#052E16" font-size="5.5" font-weight="800" font-family="sans-serif">MADENIRJANE</text>
+            <text x="63" y="68" text-anchor="middle" fill="#0F172A" font-size="6.2" font-weight="800" font-family="sans-serif">${catLabel}</text>
+            <rect x="50" y="73" width="26" height="3" rx="1.5" fill="#CBD5E1"/>
+            <rect x="53" y="79" width="20" height="3" rx="1.5" fill="#CBD5E1"/>
+            <circle cx="63" cy="87" r="2.5" fill="${product.accent}"/>
+          </svg>
+        </div>
+      `;
+    }
+
+    // 5. Render Horizontal Categories
+    function renderCategories() {
+      const strip = document.getElementById('categoryStrip');
+      strip.innerHTML = CATEGORIES.map(cat => {
+        const isActive = activeCategory === cat.id;
+        return `
+          <button
+            type="button"
+            onclick="selectCategory('${cat.id}')"
+            class="flex-1 min-w-[84px] sm:min-w-[104px] flex flex-col items-center justify-center gap-2 py-3 px-3 rounded-2xl border transition-all active:scale-95 ${
+              isActive
+                ? 'bg-[#12261B] border-[#39FF14] text-white shadow-[0_0_20px_rgba(57,255,20,0.2)]'
+                : 'neo-box text-slate-300 hover:border-[#39FF14]/45 hover:text-white'
+            }"
+          >
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center transition-all ${
+              isActive
+                ? 'bg-[#39FF14] text-[#052E16] shadow-[0_0_14px_rgba(57,255,20,0.65)]'
+                : 'bg-[#13221A] text-[#39FF14]/85 border border-[#39FF14]/20'
+            }">
+              ${cat.icon}
+            </div>
+            <span class="text-xs font-bold tracking-tight ${isActive ? 'text-[#39FF14]' : 'text-slate-300'}">
+              ${cat.label}
+            </span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    // 6. Render 2-Column Product Grid
+    function renderProducts() {
+      const grid = document.getElementById('productGrid');
+      const emptyState = document.getElementById('emptyState');
+      const heading = document.getElementById('activeCategoryHeading');
+      const countLabel = document.getElementById('productCountLabel');
+
+      const currentCatObj = CATEGORIES.find(c => c.id === activeCategory);
+      heading.textContent = currentCatObj ? currentCatObj.label : 'Semua';
+
+      const filtered = PRODUCTS.filter(p => {
+        const matchesCat = activeCategory === 'semua' || p.category === activeCategory;
+        const q = searchQuery.trim().toLowerCase();
+        const matchesSearch = !q ||
+          p.name.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q) ||
+          p.activeIngredient.toLowerCase().includes(q);
+        return matchesCat && matchesSearch;
+      });
+
+      countLabel.textContent = `${filtered.length} Produk`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      grid.innerHTML = filtered.map((product, idx) => {
+        const qtyInCart = cart[product.id] || 0;
+        return `
+          <article
+            style="animation-delay: ${idx * 35}ms"
+            class="product-card-anim neo-box neo-box-hover group rounded-2xl p-3 flex flex-col justify-between"
+          >
+            <div>
+              <!-- Product Image -->
+              ${generateProductIllustration(product)}
+
+              <!-- Product Title & Active Ingredient -->
+              <div class="mt-3">
+                <p class="text-[10px] font-bold uppercase tracking-wider text-[#39FF14]">
+                  ${product.category}
+                </p>
+                <h3 class="mt-0.5 text-xs sm:text-sm font-bold text-white leading-snug line-clamp-2 min-h-[2.4rem]">
+                  ${product.name}
+                </h3>
+                <p class="mt-1 text-[11px] text-slate-400 truncate">
+                  ${product.activeIngredient}
+                </p>
+              </div>
+            </div>
+
+            <!-- Price & Add to Cart Button -->
+            <div class="mt-3 pt-2.5 border-t border-[#39FF14]/15">
+              <div class="text-sm sm:text-base font-extrabold text-white tracking-tight mb-2.5">
+                ${formatRupiah(product.price)}
+              </div>
+
+              <button
+                type="button"
+                onclick="addToCart('${product.id}')"
+                class="w-full py-2.5 px-3 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 transition-all active:scale-95 ${
+                  qtyInCart > 0
+                    ? 'bg-[#39FF14] text-[#052E16] shadow-[0_0_16px_rgba(57,255,20,0.4)]'
+                    : 'bg-[#12241A] hover:bg-[#39FF14] text-[#39FF14] hover:text-[#052E16] border border-[#39FF14]/40 hover:border-[#39FF14]'
+                }"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+                </svg>
+                <span>${qtyInCart > 0 ? `Keranjang (${qtyInCart})` : 'Keranjang'}</span>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // 7. Cart Operations & UI Sync
+    function addToCart(productId) {
+      cart[productId] = (cart[productId] || 0) + 1;
+      const product = PRODUCTS.find(p => p.id === productId);
+      updateCartUI();
+      renderProducts();
+      showToast(`${product.name.split(' ')[0]} masuk keranjang`);
+    }
+
+    function updateQuantity(productId, delta) {
+      if (!cart[productId]) return;
+      cart[productId] += delta;
+      if (cart[productId] <= 0) {
+        delete cart[productId];
+      }
+      updateCartUI();
+      renderProducts();
+    }
+
+    function getCartTotals() {
+      let totalItems = 0;
+      let totalPrice = 0;
+      const items = [];
+
+      for (const [id, qty] of Object.entries(cart)) {
+        const product = PRODUCTS.find(p => p.id === id);
+        if (product && qty > 0) {
+          totalItems += qty;
+          totalPrice += product.price * qty;
+          items.push({ product, qty, subtotal: product.price * qty });
+        }
+      }
+      return { totalItems, totalPrice, items };
+    }
+
+    function updateCartUI() {
+      const { totalItems, totalPrice, items } = getCartTotals();
+
+      // Header Badge
+      const badge = document.getElementById('headerCartBadge');
+      if (totalItems > 0) {
+        badge.textContent = totalItems > 99 ? '99+' : totalItems;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+
+      // Static Bottom Bar
+      const bottomLabel = document.getElementById('bottomCartSummaryLabel');
+      const bottomTotal = document.getElementById('bottomCartTotal');
+      const buyNowBtn = document.getElementById('buyNowBtn');
+
+      if (totalItems > 0) {
+        const previewNames = items.map(i => `${i.product.name.split(' ')[0]} (${i.qty})`).join(', ');
+        bottomLabel.textContent = `${totalItems} item • ${previewNames}`;
+        bottomLabel.classList.remove('text-slate-400');
+        bottomLabel.classList.add('text-[#39FF14]');
+        bottomTotal.textContent = formatRupiah(totalPrice);
+        buyNowBtn.disabled = false;
+      } else {
+        bottomLabel.textContent = 'Belum ada obat dipilih';
+        bottomLabel.classList.add('text-slate-400');
+        bottomLabel.classList.remove('text-[#39FF14]');
+        bottomTotal.textContent = 'Rp 0';
+        buyNowBtn.disabled = true;
+      }
+
+      // Slide-over Cart Drawer
+      document.getElementById('drawerItemCount').textContent = `${totalItems} item`;
+      document.getElementById('drawerTotalPrice').textContent = formatRupiah(totalPrice);
+      document.getElementById('drawerCheckoutBtn').disabled = totalItems === 0;
+
+      const container = document.getElementById('cartItemsContainer');
+      if (items.length === 0) {
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12">
+            <div class="w-14 h-14 rounded-2xl bg-[#39FF14]/10 border border-[#39FF14]/25 text-[#39FF14] flex items-center justify-center mb-3">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-1.5 6h12.5"/>
+              </svg>
+            </div>
+            <p class="text-sm font-bold text-white">Keranjang Belanja Kosong</p>
+            <p class="text-xs text-slate-400 mt-1 max-w-[220px]">Pilih insektisida, fungisida, atau herbisida sesuai kebutuhan lahanmu.</p>
+          </div>
+        `;
+      } else {
+        container.innerHTML = items.map(({ product, qty, subtotal }) => `
+          <div class="p-3.5 rounded-2xl border border-[#39FF14]/25 bg-[#101C16] flex items-center justify-between gap-3">
+            <div class="min-w-0 flex-1">
+              <span class="text-[10px] font-bold uppercase text-[#39FF14]">${product.category}</span>
+              <h4 class="text-xs sm:text-sm font-bold text-white truncate">${product.name}</h4>
+              <p class="text-xs font-extrabold text-slate-200 mt-1">${formatRupiah(subtotal)}</p>
+            </div>
+            <div class="flex items-center gap-2 bg-[#070D0A] border border-[#39FF14]/20 p-1 rounded-xl">
+              <button
+                type="button"
+                onclick="updateQuantity('${product.id}', -1)"
+                class="w-7 h-7 rounded-lg bg-[#13221A] text-white font-bold text-sm flex items-center justify-center hover:bg-white/10 active:scale-90"
+              >−</button>
+              <span class="w-5 text-center text-xs font-bold text-white">${qty}</span>
+              <button
+                type="button"
+                onclick="updateQuantity('${product.id}', 1)"
+                class="w-7 h-7 rounded-lg bg-[#39FF14] text-[#052E16] font-bold text-sm flex items-center justify-center hover:brightness-105 active:scale-90"
+              >+</button>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    // 8. Category & Search Handlers
+    function selectCategory(categoryId) {
+      activeCategory = categoryId;
+      renderCategories();
+      renderProducts();
+    }
+
+    function resetAll(e) {
+      if (e) e.preventDefault();
+      activeCategory = 'semua';
+      searchQuery = '';
+      const input = document.getElementById('searchInput');
+      input.value = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      renderCategories();
+      renderProducts();
+    }
+
+    // 9. Drawer & Modal Controls
+    const cartDrawer = document.getElementById('cartDrawer');
+    const cartBackdrop = document.getElementById('cartDrawerBackdrop');
+
+    function openCartDrawer() {
+      cartBackdrop.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        cartBackdrop.classList.remove('opacity-0');
+        cartDrawer.classList.remove('translate-x-full');
+      });
+    }
+
+    function closeCartDrawer() {
+      cartBackdrop.classList.add('opacity-0');
+      cartDrawer.classList.add('translate-x-full');
+      setTimeout(() => {
+        cartBackdrop.classList.add('hidden');
+      }, 250);
+    }
+
+    function openCheckoutModal() {
+      const { totalItems, totalPrice, items } = getCartTotals();
+      if (totalItems === 0) return;
+
+      closeCartDrawer();
+      const listEl = document.getElementById('checkoutSummaryList');
+      listEl.innerHTML = items.map(({ product, qty, subtotal }) => `
+        <div class="py-2.5 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <p class="text-xs font-bold text-white truncate">${product.name}</p>
+            <p class="text-[11px] text-slate-400">${qty} × ${formatRupiah(product.price)}</p>
+          </div>
+          <span class="text-xs font-extrabold text-[#39FF14] shrink-0">${formatRupiah(subtotal)}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('checkoutModalTotal').textContent = formatRupiah(totalPrice);
+      const modal = document.getElementById('checkoutModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCheckoutModal() {
+      const modal = document.getElementById('checkoutModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openConsultModal() {
+      const modal = document.getElementById('consultModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeConsultModal() {
+      const modal = document.getElementById('consultModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toastEl');
+      document.getElementById('toastMessage').textContent = msg;
+      toast.classList.remove('opacity-0', '-translate-y-2');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', '-translate-y-2');
+      }, 1800);
+    }
+
+    // 10. Event Listeners & Init
+    window.addEventListener('DOMContentLoaded', () => {
+      renderCategories();
+      renderProducts();
+      updateCartUI();
+
+      // Dismiss Splash Screen smoothly after intro animation
+      setTimeout(() => {
+        const splash = document.getElementById('splashScreen');
+        splash.classList.add('splash-exit');
+        setTimeout(() => splash.remove(), 600);
+      }, 1150);
+
+      // Search Input
+      const searchInput = document.getElementById('searchInput');
+      const clearBtn = document.getElementById('clearSearchBtn');
+
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        clearBtn.classList.toggle('hidden', searchQuery.length === 0);
+        renderProducts();
+      });
+
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        searchQuery = '';
+        clearBtn.classList.add('hidden');
+        searchInput.focus();
+        renderProducts();
+      });
+
+      // Cart & Checkout Events
+      document.getElementById('openCartBtn').addEventListener('click', openCartDrawer);
+      document.getElementById('closeCartBtn').addEventListener('click', closeCartDrawer);
+      cartBackdrop.addEventListener('click', closeCartDrawer);
+
+      document.getElementById('buyNowBtn').addEventListener('click', openCheckoutModal);
+      document.getElementById('drawerCheckoutBtn').addEventListener('click', openCheckoutModal);
+      document.getElementById('closeCheckoutModalBtn').addEventListener('click', closeCheckoutModal);
+
+      document.getElementById('consultBtn').addEventListener('click', openConsultModal);
+      document.getElementById('closeConsultModalBtn').addEventListener('click', closeConsultModal);
+      document.getElementById('consultForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const crop = document.getElementById('cropTypeSelect').value;
+        const issue = document.querySelector('input[name="issueType"]:checked')?.value || 'Tanaman';
+        document.getElementById('consultSymptomInput').value = '';
+        closeConsultModal();
+        showToast(`Konsultasi ${crop} (${issue}) terkirim ke Agronomis!`);
+      });
+
+      document.getElementById('confirmOrderBtn').addEventListener('click', () => {
+        const buyer = document.getElementById('farmerNameInput').value.trim() || 'Petani Muda';
+        cart = {};
+        updateCartUI();
+        renderProducts();
+        closeCheckoutModal();
+        showToast(`Pesanan ${buyer} berhasil diproses!`);
+      });
+    });
+  </script>
+</body>
+</html>
